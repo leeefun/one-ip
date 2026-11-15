@@ -1,12 +1,15 @@
 name: Sync upstream
 
+# 只做一件事：把上游合并进本 fork。
+# 构建和部署由 Cloudflare 自己的 Git 集成负责，这里不跑任何部署命令。
+
 on:
   schedule:
-    - cron: '23 4 * * *'
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: sync-upstream
@@ -14,33 +17,27 @@ concurrency:
 
 jobs:
   sync:
-    if: github.event.repository.fork && (github.event_name == 'workflow_dispatch' || vars.AUTO_SYNC_UPSTREAM == 'true')
+    if: github.repository_owner == 'Leexunhuan743'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-      actions: write
     env:
-      GH_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       REPO: ${{ github.repository }}
-      ENABLE_CF_DEPLOY: ${{ vars.ENABLE_CF_DEPLOY }}
+      UPSTREAM_OWNER: zhihui-hu
+      UPSTREAM_REPO: one-ip
+      BRANCH: main
     steps:
-      - name: Sync without overwriting fork changes
-        shell: bash
+      - name: Merge upstream into this fork
         run: |
           set -euo pipefail
-          metadata=$(gh api "repos/$REPO")
-          parent=$(jq -r '.parent.full_name' <<< "$metadata")
-          branch=$(jq -r '.default_branch' <<< "$metadata")
-          if [ "$parent" != 'zhihui-hu/one-ip' ]; then
-            echo 'Only direct forks of zhihui-hu/one-ip are synchronized.'
-            exit 0
+          echo "Syncing ${UPSTREAM_OWNER}/${UPSTREAM_REPO}:${BRANCH} -> ${REPO}:${BRANCH}"
+          if ! response=$(gh api -X POST "repos/${REPO}/merge-upstream" -f branch="${BRANCH}"); then
+            echo "::error::merge-upstream failed; usually merge conflicts. Resolve manually in the fork."
+            exit 1
           fi
-          before=$(gh api "repos/$REPO/commits/$branch" --jq '.sha')
-          # The GitHub merge-upstream endpoint fails on conflicts; no force reset.
-          gh api --method POST "repos/$REPO/merge-upstream" -f branch="$branch"
-          after=$(gh api "repos/$REPO/commits/$branch" --jq '.sha')
-          if [ "$before" != "$after" ] && [ "$ENABLE_CF_DEPLOY" = 'true' ]; then
-            # GITHUB_TOKEN pushes do not trigger push workflows. Dispatch explicitly.
-            gh workflow run pages.yml --repo "$REPO" --ref "$branch"
-          fi
+          echo "${response}"
+          {
+            echo "### Sync result"
+            echo '```json'
+            echo "${response}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
