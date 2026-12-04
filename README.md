@@ -13,6 +13,18 @@ IP 查询、网络诊断、浏览器检测与 AI 服务状态工具箱。
 
 [在线体验](https://ip.huzhihui.com/) · [GitHub](https://github.com/zhihui-hu/one-ip)
 
+<!-- sponsors:start -->
+
+<!-- RapidProxy: README only; 2026-12-01 00:00:00 through 2026-12-31 23:59:59 (UTC+8). -->
+<!-- Keep banners at 32% width for up to three sponsors per row. -->
+<p align="left">
+  <a href="https://proxy-seller.com/?partner=C23994CEA11142E6"><img src="docs/sponsors/proxy-seller-zh.png" alt="Proxy-Seller：住宅代理 · ISP · IPv4/IPv6 · 移动代理，优惠码 ONEIP 立享 85 折" width="32%" /></a>
+  <a href="https://www.rapidproxy.io/?ref=oneip"><img src="docs/sponsors/rapidproxy.png" alt="RapidProxy：90M+ 全球住宅 IP，195+ 国家/地区，流量永久有效，低至 $0.55/GB，支持 HTTP(S) / SOCKS5" width="32%" /></a>
+</p>
+
+[广告位招租](mailto:ip@huzhihui.com) · [<img src="public/contact/wechat.svg" alt="" width="14" height="14" /> 微信联系](public/contact/wechat.jpg)
+<!-- sponsors:end -->
+
 ![桌面首页（已打码）](docs/screenshots/desktop-home-redacted.png)
 
 <table>
@@ -61,7 +73,7 @@ pnpm build && pnpm test && pnpm lint
 
 ## 数据来源
 
-Net.Coffee、ip-api、Globalping、IANA / RDAP、各平台官方状态源；浏览器检测使用 FingerprintJS 与 CreepJS（见 [vendor/browser-diagnostics](vendor/browser-diagnostics/README.md)），Claude 环境检测字典参考 [FuckClaude](https://github.com/LinXiaoTao/FuckClaude)（见 `vendor/claude-environment/`）。检测结果仅用于环境排查，不代表任何平台的官方判定。
+IP 归属、网络与风险数据统一来自 [ipbot](https://ipbot.net)（由 Worker 在服务端请求并缓存）；网络路由、WHOIS、全球 Ping 与服务状态同样经 ipbot 获取；出口 IP 由浏览器直接访问 ipbot 检测，国内出口读取网易与字节跳动公开 CDN 资源的响应头，网站连通与出口路由检测只访问被检测的网站本身；浏览器检测使用 FingerprintJS 与 CreepJS（见 [vendor/browser-diagnostics](vendor/browser-diagnostics/README.md)），Claude 环境检测字典参考 [FuckClaude](https://github.com/LinXiaoTao/FuckClaude)（见 `vendor/claude-environment/`）。检测结果仅用于环境排查，不代表任何平台的官方判定。
 
 欢迎提交 Issue。分享截图前请遮盖 IP、位置和指纹等隐私信息。
 

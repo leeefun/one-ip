@@ -13,6 +13,18 @@ A toolbox for IP lookups, network diagnostics, browser checks and AI service sta
 
 [Live demo](https://ip.huzhihui.com/) · [GitHub](https://github.com/zhihui-hu/one-ip)
 
+<!-- sponsors:start -->
+
+<!-- RapidProxy: README only; 2026-12-01 00:00:00 through 2026-12-31 23:59:59 (UTC+8). -->
+<!-- Keep banners at 32% width for up to three sponsors per row. -->
+<p align="left">
+  <a href="https://proxy-seller.com/?partner=C23994CEA11142E6"><img src="docs/sponsors/proxy-seller-en.png" alt="Proxy-Seller: Residential · ISP · IPv4/IPv6 · Mobile proxies, 15% off with code ONEIP" width="32%" /></a>
+  <a href="https://www.rapidproxy.io/?ref=oneip"><img src="docs/sponsors/rapidproxy.png" alt="RapidProxy: 90M+ residential IPs across 195+ countries and regions, non-expiring traffic from $0.55/GB, HTTP(S) and SOCKS5" width="32%" /></a>
+</p>
+
+[Advertise here](mailto:ip@huzhihui.com) · [<img src="public/contact/wechat.svg" alt="" width="14" height="14" /> WeChat](public/contact/wechat.jpg)
+<!-- sponsors:end -->
+
 ![Desktop overview, redacted](docs/screenshots/desktop-home-redacted.png)
 
 <table>
@@ -61,7 +73,7 @@ pnpm build && pnpm test && pnpm lint
 
 ## Data sources
 
-Net.Coffee, ip-api, Globalping, IANA / RDAP and official platform status feeds. Browser checks use FingerprintJS and CreepJS (see [vendor/browser-diagnostics](vendor/browser-diagnostics/README.md)); the Claude environment dictionary is based on [FuckClaude](https://github.com/LinXiaoTao/FuckClaude) (see `vendor/claude-environment/`). Results are for troubleshooting only and are not official decisions by any platform.
+IP location, network and risk data all come from [ipbot](https://ipbot.net), requested and cached server-side by the Worker. Network routing, WHOIS, global ping and service status also come through ipbot. Exit IPs are detected by the browser directly against ipbot, and the domestic exit from response headers of public NetEase and ByteDance CDN resources; connectivity and egress-route checks only contact the sites being tested. Browser checks use FingerprintJS and CreepJS (see [vendor/browser-diagnostics](vendor/browser-diagnostics/README.md)); the Claude environment dictionary is based on [FuckClaude](https://github.com/LinXiaoTao/FuckClaude) (see `vendor/claude-environment/`). Results are for troubleshooting only and are not official decisions by any platform.
 
 Issues are welcome. Redact IPs, locations and fingerprint identifiers before sharing screenshots.
 
